@@ -5,6 +5,7 @@ En este diagrama se muestran los diferentes componentes de la arquitectura de la
 
 ## Vista de Despliegue
 ![](https://res.cloudinary.com/drfggfn8f/image/upload/v1589175798/cvlokrmcdcpust3msgbq.png)
+En esta vista se muestra el stack tecnológico utilizado y la distribución de los componentes en sus ambientes de ejecución. El cliente web se implementó utilizando React, y los 2 micro servicios se implementaron usando JavaScript ejecutado con Node JS. El broker se implemento en el servicio CloudAMQP que es una implementación de RabbitMQ ofrecida por Heroku como servicio. El servicio A es un servidor web que sirve estáticamente el cliente web y esta desplegado en una instancia gratuita de Heroku (aunque esta desarrollado para que tambien se pueda correr en una versión on premise). Adicionalmente se aprovisionó una base de datos en Mongo Atlas para manejar el estado del servidor web con el objetivo de poder cumplir las reglas de negocio que se especificaron. El servicio de RabbitMQ se ejecuta en la misma instancia de Heroku donde corre el Servicio A, pero se ejecutan en procesos completamente aislados.
 
 ## Vista de Información
 ![](https://res.cloudinary.com/drfggfn8f/image/upload/v1589175798/ne7p4tlsjzuwh2cjwlin.png)
